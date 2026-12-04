@@ -2,6 +2,7 @@ package com.valsagnapps.dndapp.ui.charactersheet
 
 import com.valsagnapps.dndapp.data.FakeCharacterRepository
 import com.valsagnapps.dndapp.data.FakeCombatRepository
+import com.valsagnapps.dndapp.data.FakeConditionRepository
 import com.valsagnapps.dndapp.data.RepositoryError
 import com.valsagnapps.dndapp.data.sampleCharacter
 import com.valsagnapps.dndapp.domain.DeathSaves
@@ -37,7 +38,7 @@ class CharacterSheetCombatTest {
     private fun viewModel(character: com.valsagnapps.dndapp.domain.Character = aldric): CharacterSheetViewModel {
         repository = FakeCharacterRepository(listOf(character))
         combatRepository = FakeCombatRepository(repository)
-        return CharacterSheetViewModel("1", repository, combatRepository)
+        return CharacterSheetViewModel("1", repository, combatRepository, FakeConditionRepository(repository))
     }
 
     private val CharacterSheetViewModel.content get() = uiState.value as CharacterSheetUiState.Content

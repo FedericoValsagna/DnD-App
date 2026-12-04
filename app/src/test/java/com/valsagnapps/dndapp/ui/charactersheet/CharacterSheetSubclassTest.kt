@@ -2,6 +2,7 @@ package com.valsagnapps.dndapp.ui.charactersheet
 
 import com.valsagnapps.dndapp.data.FakeCharacterRepository
 import com.valsagnapps.dndapp.data.FakeCombatRepository
+import com.valsagnapps.dndapp.data.FakeConditionRepository
 import com.valsagnapps.dndapp.data.RepositoryError
 import com.valsagnapps.dndapp.data.battleMaster
 import com.valsagnapps.dndapp.data.champion
@@ -29,7 +30,13 @@ class CharacterSheetSubclassTest {
 
     @Test
     fun `loads the class catalog with the character`() {
-        val viewModel = CharacterSheetViewModel("1", repository, FakeCombatRepository(repository))
+        val viewModel =
+            CharacterSheetViewModel(
+                "1",
+                repository,
+                FakeCombatRepository(repository),
+                FakeConditionRepository(repository),
+            )
 
         assertEquals(sampleCatalog(), viewModel.content.classCatalog)
     }
@@ -136,7 +143,12 @@ class CharacterSheetSubclassTest {
 
     private val CharacterSheetViewModel.content get() = uiState.value as CharacterSheetUiState.Content
 
-    private fun editingViewModel() = CharacterSheetViewModel("1", repository, FakeCombatRepository(repository)).apply {
+    private fun editingViewModel() = CharacterSheetViewModel(
+        "1",
+        repository,
+        FakeCombatRepository(repository),
+        FakeConditionRepository(repository),
+    ).apply {
         onToggleEditing()
     }
 }
