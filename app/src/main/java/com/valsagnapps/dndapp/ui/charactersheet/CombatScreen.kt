@@ -28,7 +28,7 @@ import com.valsagnapps.dndapp.domain.LifeStatus
 import com.valsagnapps.dndapp.ui.common.errorMessage
 
 /**
- * Combate: AC and Initiative on top (Spell DC and Spell Attack come with spellcasting). Below, the
+ * Combate: AC and Initiative on top, and Spell DC and Spell Atk for casters (also in Slots). Below, the
  * actions by type with their uses, which scroll on their own; at 0 HP the death saves take their place,
  * with the stable or dead state. In edit mode AC can be tapped, and the hint goes at the foot, as in Personaje.
  */
@@ -60,6 +60,7 @@ internal fun CombatScreen(
                     ?: stringResource(R.string.missing_value),
                 modifier = Modifier.weight(1f),
             )
+            character.spellcasting?.let { SpellStatCells(it) }
         }
         if (character.lifeStatus == LifeStatus.CONSCIOUS) {
             CombatActionsList(

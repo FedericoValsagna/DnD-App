@@ -3,6 +3,7 @@ package com.valsagnapps.dndapp.ui.charactersheet
 import com.valsagnapps.dndapp.data.FakeCharacterRepository
 import com.valsagnapps.dndapp.data.FakeCombatRepository
 import com.valsagnapps.dndapp.data.FakeConditionRepository
+import com.valsagnapps.dndapp.data.FakeSpellcastingRepository
 import com.valsagnapps.dndapp.data.RepositoryError
 import com.valsagnapps.dndapp.data.sampleCharacter
 import com.valsagnapps.dndapp.domain.LifeStatus
@@ -24,7 +25,13 @@ class CharacterSheetConditionsTest {
 
     // Lazy: the ViewModel loads on creation, which has to happen after the dispatcher rule.
     private val viewModel by lazy {
-        CharacterSheetViewModel("1", repository, FakeCombatRepository(repository), conditionRepository)
+        CharacterSheetViewModel(
+            "1",
+            repository,
+            FakeCombatRepository(repository),
+            conditionRepository,
+            FakeSpellcastingRepository(repository),
+        )
     }
 
     private val content get() = viewModel.uiState.value as CharacterSheetUiState.Content

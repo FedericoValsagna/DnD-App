@@ -3,6 +3,7 @@ package com.valsagnapps.dndapp.ui.charactersheet
 import com.valsagnapps.dndapp.data.FakeCharacterRepository
 import com.valsagnapps.dndapp.data.FakeCombatRepository
 import com.valsagnapps.dndapp.data.FakeConditionRepository
+import com.valsagnapps.dndapp.data.FakeSpellcastingRepository
 import com.valsagnapps.dndapp.data.RepositoryError
 import com.valsagnapps.dndapp.data.sampleCharacter
 import com.valsagnapps.dndapp.domain.Ability
@@ -154,6 +155,7 @@ class CharacterSheetRenameDeleteTest {
                 repository,
                 FakeCombatRepository(repository),
                 FakeConditionRepository(repository),
+                FakeSpellcastingRepository(repository),
             )
 
         SheetEditTarget.entries.forEach { viewModel.onStartEdit(it) }
@@ -168,6 +170,7 @@ class CharacterSheetRenameDeleteTest {
         repository,
         FakeCombatRepository(repository),
         FakeConditionRepository(repository),
+        FakeSpellcastingRepository(repository),
     ).apply {
         onToggleEditing()
     }

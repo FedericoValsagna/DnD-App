@@ -36,6 +36,7 @@ data class CharacterDto(
     val resources: List<ResourceDto> = emptyList(),
     val exhaustion: Int = 0,
     val inspiration: Boolean = false,
+    val spellcasting: SpellcastingDto? = null,
 )
 
 /** [id] e.g. "KI"; [recharge] "SHORT_REST" or "LONG_REST"; [display] "PIPS" or "POOL". */

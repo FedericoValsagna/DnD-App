@@ -73,6 +73,7 @@ fun CharacterDto.toDomain(): Character = Character(
     resources = resources.map { it.toDomain() },
     exhaustion = exhaustion,
     inspiration = inspiration,
+    spellcasting = spellcasting?.toDomain(),
 )
 
 // Classes the app doesn't know yet are left out, as in the character.

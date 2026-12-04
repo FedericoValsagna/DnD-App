@@ -14,7 +14,12 @@ class MainActivity : ComponentActivity() {
         val container = (application as DnDApplication).container
         setContent {
             DnDAppTheme {
-                DnDNavigation(container.characterRepository, container.combatRepository, container.conditionRepository)
+                DnDNavigation(
+                    container.characterRepository,
+                    container.combatRepository,
+                    container.conditionRepository,
+                    container.spellcastingRepository,
+                )
             }
         }
     }

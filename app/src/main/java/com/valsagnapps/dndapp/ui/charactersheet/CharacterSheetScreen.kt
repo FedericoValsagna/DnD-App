@@ -82,6 +82,13 @@ fun CharacterSheetScreen(viewModel: CharacterSheetViewModel, onNavigateToList: (
                 onInspirationChange = viewModel.conditions::onInspirationChange,
             )
         },
+        slotActions = viewModel.spellcasting.let { spellcasting ->
+            SlotActions(
+                onSpellSlotsUsedChange = spellcasting::onSpellSlotsUsedChange,
+                onPactSlotsUsedChange = spellcasting::onPactSlotsUsedChange,
+                onMysticArcanumUsedChange = spellcasting::onMysticArcanumUsedChange,
+            )
+        },
     )
 }
 
@@ -94,14 +101,20 @@ fun CharacterSheetContent(
     modifier: Modifier = Modifier,
     editActions: SheetEditActions = SheetEditActions(),
     combatActions: CombatActions = CombatActions(),
+    slotActions: SlotActions = SlotActions(),
     initialDestination: SheetDestination = SheetDestination.COMBAT,
 ) {
-    var destination by rememberSaveable { mutableStateOf(initialDestination) }
+    var selected by rememberSaveable { mutableStateOf(initialDestination) }
     val content = uiState as? CharacterSheetUiState.Content
+    val destinations = content?.let { SheetDestination.visibleFor(it.character) }.orEmpty()
+    // If the character stops casting spells while on Slots, the sheet goes back to Combate.
+    val destination = selected.takeIf { it in destinations } ?: SheetDestination.COMBAT
     Scaffold(
         modifier = modifier,
         topBar = { content?.let { CharacterHeader(it, editActions, combatActions = combatActions) } },
-        bottomBar = { if (content != null) SheetBottomNav(destination, onSelect = { destination = it }) },
+        bottomBar = {
+            if (content != null) SheetBottomNav(destinations, destination, onSelect = { selected = it })
+        },
     ) { innerPadding ->
         val contentModifier = Modifier.padding(innerPadding)
         when (uiState) {
@@ -113,6 +126,7 @@ fun CharacterSheetContent(
                 CombatDialogs(uiState, combatActions)
                 when (destination) {
                     SheetDestination.COMBAT -> CombatScreen(uiState, editActions, combatActions, contentModifier)
+                    SheetDestination.SLOTS -> SlotsScreen(uiState, slotActions, combatActions, contentModifier)
                     SheetDestination.SKILLS ->
                         SkillsScreen(uiState, onSkillProficiencyChange, editActions, contentModifier)
                     SheetDestination.CHARACTER -> CharacterScreen(uiState, editActions, contentModifier)
