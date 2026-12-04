@@ -3,6 +3,7 @@ package com.valsagnapps.dndapp.ui.charactersheet
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.valsagnapps.dndapp.R
+import com.valsagnapps.dndapp.domain.Character
 import com.valsagnapps.dndapp.domain.LifeStatus
 import com.valsagnapps.dndapp.ui.common.errorMessage
 
@@ -66,22 +68,8 @@ internal fun CombatScreen(
                 actions = combatActions,
                 modifier = Modifier.weight(1f),
             )
-        } else if (character.diedOfExhaustion) {
-            // Without death saves: the way back is lowering the exhaustion.
-            LifeStatusBox(
-                message = R.string.died_of_exhaustion_message,
-                action = R.string.exhaustion to combatActions.onOpenExhaustion,
-                modifier = Modifier.padding(top = 8.dp),
-            )
         } else {
-            SectionLabel(stringResource(R.string.death_saves), Modifier.padding(top = 8.dp))
-            DeathSavesBox(character.deathSaves, enabled = !state.isSavingCombat, combatActions.onDeathSavesChange)
-            when (character.lifeStatus) {
-                LifeStatus.STABLE -> LifeStatusBox(R.string.stable_message, title = R.string.stable)
-                LifeStatus.DEAD ->
-                    LifeStatusBox(R.string.dead_message, action = R.string.revive to combatActions.onStartRevive)
-                LifeStatus.CONSCIOUS, LifeStatus.DYING -> Unit
-            }
+            NotConscious(character, enabled = !state.isSavingCombat, combatActions)
         }
         // A dialog shows its own error; this one is a death save's.
         state.combatError?.takeIf { state.combat == null }?.let {
@@ -97,6 +85,29 @@ internal fun CombatScreen(
         if (state.isEditing) {
             CombatEditHint()
         }
+    }
+}
+
+/**
+ * At 0 HP: the death saves and the state (stable or dead, with the way back). Dead of exhaustion, there are no
+ * death saves: the way back is lowering the exhaustion.
+ */
+@Composable
+private fun ColumnScope.NotConscious(character: Character, enabled: Boolean, actions: CombatActions) {
+    if (character.diedOfExhaustion) {
+        LifeStatusBox(
+            message = R.string.died_of_exhaustion_message,
+            action = R.string.exhaustion to actions.onOpenExhaustion,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        return
+    }
+    SectionLabel(stringResource(R.string.death_saves), Modifier.padding(top = 8.dp))
+    DeathSavesBox(character.deathSaves, enabled = enabled, actions.onDeathSavesChange)
+    when (character.lifeStatus) {
+        LifeStatus.STABLE -> LifeStatusBox(R.string.stable_message, title = R.string.stable)
+        LifeStatus.DEAD -> LifeStatusBox(R.string.dead_message, action = R.string.revive to actions.onStartRevive)
+        LifeStatus.CONSCIOUS, LifeStatus.DYING -> Unit
     }
 }
 

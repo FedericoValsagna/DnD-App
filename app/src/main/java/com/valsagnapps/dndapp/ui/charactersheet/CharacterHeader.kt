@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
@@ -210,6 +211,26 @@ private fun ConditionIndicators(character: Character, actions: CombatActions, mo
     }
 }
 
+/** Inspiration, with a switch, and exhaustion, which opens the popup (also while dead: it's the way back). */
+@Composable
+private fun ColumnScope.ConditionMenuItems(inspiration: Boolean, actions: CombatActions, onClose: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.inspiration)) },
+        trailingIcon = { Switch(checked = inspiration, onCheckedChange = null) },
+        onClick = {
+            onClose()
+            actions.onInspirationChange(!inspiration)
+        },
+    )
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.exhaustion)) },
+        onClick = {
+            onClose()
+            actions.onOpenExhaustion()
+        },
+    )
+}
+
 /**
  * Short and long rest (not while dead or dying: [canRest]), inspiration (with a switch), exhaustion (the popup,
  * also while dead: it's the way back from exhaustion 6), edit mode and, while editing, deleting the character. The
@@ -224,7 +245,6 @@ private fun HeaderMenu(
 ) {
     val isEditing = state.isEditing
     val canRest = state.character.canRest
-    val inspiration = state.character.inspiration
     var expanded by remember { mutableStateOf(false) }
     Box(modifier) {
         IconButton(onClick = { expanded = true }) {
@@ -251,21 +271,7 @@ private fun HeaderMenu(
                     },
                 )
             }
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.inspiration)) },
-                trailingIcon = { Switch(checked = inspiration, onCheckedChange = null) },
-                onClick = {
-                    expanded = false
-                    combatActions.onInspirationChange(!inspiration)
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.exhaustion)) },
-                onClick = {
-                    expanded = false
-                    combatActions.onOpenExhaustion()
-                },
-            )
+            ConditionMenuItems(state.character.inspiration, combatActions, onClose = { expanded = false })
             DropdownMenuItem(
                 text = { Text(stringResource(if (isEditing) R.string.finish_editing else R.string.edit_sheet)) },
                 onClick = {
