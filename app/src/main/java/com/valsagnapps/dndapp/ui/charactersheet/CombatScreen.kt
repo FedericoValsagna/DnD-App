@@ -1,5 +1,6 @@
 package com.valsagnapps.dndapp.ui.charactersheet
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,10 +66,22 @@ internal fun CombatScreen(
                 actions = combatActions,
                 modifier = Modifier.weight(1f),
             )
+        } else if (character.diedOfExhaustion) {
+            // Without death saves: the way back is lowering the exhaustion.
+            LifeStatusBox(
+                message = R.string.died_of_exhaustion_message,
+                action = R.string.exhaustion to combatActions.onOpenExhaustion,
+                modifier = Modifier.padding(top = 8.dp),
+            )
         } else {
             SectionLabel(stringResource(R.string.death_saves), Modifier.padding(top = 8.dp))
             DeathSavesBox(character.deathSaves, enabled = !state.isSavingCombat, combatActions.onDeathSavesChange)
-            LifeStatusBox(character.lifeStatus, combatActions.onStartRevive)
+            when (character.lifeStatus) {
+                LifeStatus.STABLE -> LifeStatusBox(R.string.stable_message, title = R.string.stable)
+                LifeStatus.DEAD ->
+                    LifeStatusBox(R.string.dead_message, action = R.string.revive to combatActions.onStartRevive)
+                LifeStatus.CONSCIOUS, LifeStatus.DYING -> Unit
+            }
         }
         // A dialog shows its own error; this one is a death save's.
         state.combatError?.takeIf { state.combat == null }?.let {
@@ -87,14 +100,17 @@ internal fun CombatScreen(
     }
 }
 
-/** Stable or dead: what it means, and for the dead the way back. Nothing while dying. */
+/**
+ * Stable or dead: what it means and, for the dead, the way back ([action]: its label and what it does). Dead by
+ * default.
+ */
 @Composable
-private fun LifeStatusBox(status: LifeStatus, onRevive: () -> Unit, modifier: Modifier = Modifier) {
-    val (title, message) = when (status) {
-        LifeStatus.STABLE -> R.string.stable to R.string.stable_message
-        LifeStatus.DEAD -> R.string.dead to R.string.dead_message
-        LifeStatus.CONSCIOUS, LifeStatus.DYING -> return
-    }
+private fun LifeStatusBox(
+    @StringRes message: Int,
+    modifier: Modifier = Modifier,
+    @StringRes title: Int = R.string.dead,
+    action: Pair<Int, () -> Unit>? = null,
+) {
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -107,8 +123,8 @@ private fun LifeStatusBox(status: LifeStatus, onRevive: () -> Unit, modifier: Mo
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            if (status == LifeStatus.DEAD) {
-                Button(onClick = onRevive) { Text(stringResource(R.string.revive)) }
+            action?.let { (label, onClick) ->
+                Button(onClick = onClick) { Text(stringResource(label)) }
             }
         }
     }
