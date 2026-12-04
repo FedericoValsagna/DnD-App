@@ -7,6 +7,7 @@ import com.valsagnapps.dndapp.data.CombatRepository
 import com.valsagnapps.dndapp.data.ConditionRepository
 import com.valsagnapps.dndapp.data.RepositoryError
 import com.valsagnapps.dndapp.data.RepositoryResult
+import com.valsagnapps.dndapp.data.SpellcastingRepository
 import com.valsagnapps.dndapp.domain.Ability
 import com.valsagnapps.dndapp.domain.Character
 import com.valsagnapps.dndapp.domain.ClassInfo
@@ -59,6 +60,7 @@ class CharacterSheetViewModel(
     private val repository: CharacterRepository,
     private val combatRepository: CombatRepository,
     conditionRepository: ConditionRepository,
+    spellcastingRepository: SpellcastingRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<CharacterSheetUiState>(CharacterSheetUiState.Loading)
@@ -69,6 +71,9 @@ class CharacterSheetViewModel(
 
     /** Exhaustion and inspiration, also outside edit mode. */
     val conditions = SheetConditions(characterId, conditionRepository, viewModelScope, _uiState)
+
+    /** Spending and recovering slots, also outside edit mode. */
+    val spellcasting = SheetSpellcasting(characterId, spellcastingRepository, viewModelScope, _uiState)
 
     init {
         retry()

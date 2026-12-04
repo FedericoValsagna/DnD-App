@@ -3,6 +3,7 @@ package com.valsagnapps.dndapp.ui.charactersheet
 import com.valsagnapps.dndapp.data.FakeCharacterRepository
 import com.valsagnapps.dndapp.data.FakeCombatRepository
 import com.valsagnapps.dndapp.data.FakeConditionRepository
+import com.valsagnapps.dndapp.data.FakeSpellcastingRepository
 import com.valsagnapps.dndapp.data.RepositoryError
 import com.valsagnapps.dndapp.data.sampleCharacter
 import com.valsagnapps.dndapp.domain.CharacterClass
@@ -36,6 +37,7 @@ class CharacterSheetViewModelTest {
                 repository,
                 FakeCombatRepository(repository),
                 FakeConditionRepository(repository),
+                FakeSpellcastingRepository(repository),
             )
         assertEquals(CharacterSheetUiState.Loading, viewModel.uiState.value)
 
@@ -51,6 +53,7 @@ class CharacterSheetViewModelTest {
                 repository,
                 FakeCombatRepository(repository),
                 FakeConditionRepository(repository),
+                FakeSpellcastingRepository(repository),
             )
 
         assertEquals(CharacterSheetUiState.Error(RepositoryError.NotFound), viewModel.uiState.value)
@@ -65,6 +68,7 @@ class CharacterSheetViewModelTest {
                 repository,
                 FakeCombatRepository(repository),
                 FakeConditionRepository(repository),
+                FakeSpellcastingRepository(repository),
             )
         assertEquals(CharacterSheetUiState.Error(RepositoryError.Network), viewModel.uiState.value)
 
@@ -139,6 +143,7 @@ class CharacterSheetViewModelTest {
                 repository,
                 FakeCombatRepository(repository),
                 FakeConditionRepository(repository),
+                FakeSpellcastingRepository(repository),
             )
 
         viewModel.onSkillProficiencyChange(Skill.STEALTH, Proficiency.PROFICIENT)
@@ -283,6 +288,7 @@ class CharacterSheetViewModelTest {
                 repository,
                 FakeCombatRepository(repository),
                 FakeConditionRepository(repository),
+                FakeSpellcastingRepository(repository),
             )
 
         viewModel.onSkillProficiencyChange(Skill.STEALTH, Proficiency.EXPERTISE)
@@ -334,6 +340,7 @@ class CharacterSheetViewModelTest {
         repository,
         FakeCombatRepository(repository),
         FakeConditionRepository(repository),
+        FakeSpellcastingRepository(repository),
     ).apply {
         onToggleEditing()
     }

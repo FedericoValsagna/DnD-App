@@ -3,6 +3,7 @@ package com.valsagnapps.dndapp.ui.charactersheet
 import com.valsagnapps.dndapp.data.FakeCharacterRepository
 import com.valsagnapps.dndapp.data.FakeCombatRepository
 import com.valsagnapps.dndapp.data.FakeConditionRepository
+import com.valsagnapps.dndapp.data.FakeSpellcastingRepository
 import com.valsagnapps.dndapp.data.sampleMonk
 import com.valsagnapps.dndapp.domain.DeathSaves
 import com.valsagnapps.dndapp.domain.HitDice
@@ -25,7 +26,13 @@ class CharacterSheetRestTest {
 
     // Lazy: the ViewModel loads on creation, which has to happen after the dispatcher rule.
     private val viewModel by lazy {
-        CharacterSheetViewModel("1", repository, combatRepository, FakeConditionRepository(repository))
+        CharacterSheetViewModel(
+            "1",
+            repository,
+            combatRepository,
+            FakeConditionRepository(repository),
+            FakeSpellcastingRepository(repository),
+        )
     }
 
     private val content get() = viewModel.uiState.value as CharacterSheetUiState.Content

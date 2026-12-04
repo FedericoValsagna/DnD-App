@@ -3,6 +3,7 @@ package com.valsagnapps.dndapp.ui.charactersheet
 import com.valsagnapps.dndapp.data.FakeCharacterRepository
 import com.valsagnapps.dndapp.data.FakeCombatRepository
 import com.valsagnapps.dndapp.data.FakeConditionRepository
+import com.valsagnapps.dndapp.data.FakeSpellcastingRepository
 import com.valsagnapps.dndapp.data.RepositoryError
 import com.valsagnapps.dndapp.data.battleMaster
 import com.valsagnapps.dndapp.data.champion
@@ -36,6 +37,7 @@ class CharacterSheetSubclassTest {
                 repository,
                 FakeCombatRepository(repository),
                 FakeConditionRepository(repository),
+                FakeSpellcastingRepository(repository),
             )
 
         assertEquals(sampleCatalog(), viewModel.content.classCatalog)
@@ -148,6 +150,7 @@ class CharacterSheetSubclassTest {
         repository,
         FakeCombatRepository(repository),
         FakeConditionRepository(repository),
+        FakeSpellcastingRepository(repository),
     ).apply {
         onToggleEditing()
     }

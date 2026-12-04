@@ -11,6 +11,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.valsagnapps.dndapp.data.CharacterRepository
 import com.valsagnapps.dndapp.data.CombatRepository
 import com.valsagnapps.dndapp.data.ConditionRepository
+import com.valsagnapps.dndapp.data.SpellcastingRepository
 import com.valsagnapps.dndapp.ui.characterlist.CharacterListScreen
 import com.valsagnapps.dndapp.ui.characterlist.CharacterListViewModel
 import com.valsagnapps.dndapp.ui.charactersheet.CharacterSheetScreen
@@ -37,6 +38,7 @@ fun DnDNavigation(
     repository: CharacterRepository,
     combatRepository: CombatRepository,
     conditionRepository: ConditionRepository,
+    spellcastingRepository: SpellcastingRepository,
 ) {
     val backStack = rememberNavBackStack(CharacterListRoute)
     val goBack: () -> Unit = { backStack.removeLastOrNull() }
@@ -71,7 +73,13 @@ fun DnDNavigation(
             entry<CharacterSheetRoute> { route ->
                 CharacterSheetScreen(
                     viewModel = viewModel {
-                        CharacterSheetViewModel(route.characterId, repository, combatRepository, conditionRepository)
+                        CharacterSheetViewModel(
+                            route.characterId,
+                            repository,
+                            combatRepository,
+                            conditionRepository,
+                            spellcastingRepository,
+                        )
                     },
                     // The list reloads when shown again, so the deleted character is gone.
                     onNavigateToList = goBack,

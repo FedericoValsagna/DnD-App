@@ -15,6 +15,7 @@ import com.valsagnapps.dndapp.R
 import com.valsagnapps.dndapp.data.FakeCharacterRepository
 import com.valsagnapps.dndapp.data.FakeCombatRepository
 import com.valsagnapps.dndapp.data.FakeConditionRepository
+import com.valsagnapps.dndapp.data.FakeSpellcastingRepository
 import com.valsagnapps.dndapp.data.sampleCharacter
 import com.valsagnapps.dndapp.ui.charactersheet.PHONE_SCREEN
 import org.junit.Rule
@@ -95,7 +96,12 @@ class DnDNavigationTest {
     private fun setContent() {
         composeRule.setContent {
             backDispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
-            DnDNavigation(repository, FakeCombatRepository(repository), FakeConditionRepository(repository))
+            DnDNavigation(
+                repository,
+                FakeCombatRepository(repository),
+                FakeConditionRepository(repository),
+                FakeSpellcastingRepository(repository),
+            )
         }
     }
 
