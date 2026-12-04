@@ -15,19 +15,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.valsagnapps.dndapp.R
+import com.valsagnapps.dndapp.domain.Character
 
 /**
- * The sheet's screens, in the bottom bar: combat on the left, out of combat on the right. Only those
- * with content for now; Spells and Slots come with their features (five at most).
+ * The sheet's screens, in the bottom bar: combat on the left, out of combat on the right. Spells comes with its
+ * feature (five at most). Slots shows only for characters that cast spells ([visibleFor]).
  */
 enum class SheetDestination(@param:StringRes val labelRes: Int, @param:DrawableRes val iconRes: Int) {
     COMBAT(R.string.combat, R.drawable.ic_combat),
+    SLOTS(R.string.slots, R.drawable.ic_slots),
     SKILLS(R.string.skills, R.drawable.ic_search),
     CHARACTER(R.string.character, R.drawable.ic_person),
+    ;
+
+    companion object {
+        /** The destinations of [character]'s bar: without spellcasting, no Slots. */
+        fun visibleFor(character: Character): List<SheetDestination> =
+            entries.filter { it != SLOTS || character.spellcasting != null }
+    }
 }
 
 @Composable
 internal fun SheetBottomNav(
+    destinations: List<SheetDestination>,
     selected: SheetDestination,
     onSelect: (SheetDestination) -> Unit,
     modifier: Modifier = Modifier,
@@ -35,7 +45,7 @@ internal fun SheetBottomNav(
     Column(modifier) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         ShortNavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-            SheetDestination.entries.forEach { destination ->
+            destinations.forEach { destination ->
                 ShortNavigationBarItem(
                     selected = destination == selected,
                     onClick = { onSelect(destination) },

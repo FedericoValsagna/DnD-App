@@ -229,4 +229,31 @@
         <item quantity="one">+%1$d fallo</item>
         <item quantity="other">+%1$d fallos</item>
     </plurals>
+    <!-- Slots -->
+    <string name="slots">Slots</string>
+    <string name="spell_save_dc">Spell DC</string>
+    <string name="spell_attack_short">Spell Atk</string>
+    <string name="spell_slots">Spell Slots</string>
+    <string-array name="spell_level_ordinals">
+        <item>1st</item>
+        <item>2nd</item>
+        <item>3rd</item>
+        <item>4th</item>
+        <item>5th</item>
+        <item>6th</item>
+        <item>7th</item>
+        <item>8th</item>
+        <item>9th</item>
+    </string-array>
+    <string name="slot_count">%1$d/%2$d</string>
+    <string name="slot_dot">%1$s: slot %2$d de %3$d</string>
+    <string name="slot_dot_spent">%1$s: slot %2$d de %3$d, gastado</string>
+    <string name="pact_magic">Pact Magic</string>
+    <string name="pact_magic_level">Pact Magic · %1$s</string>
+    <string name="short_rest_chip">Short rest</string>
+    <string name="long_rest_chip">Long rest</string>
+    <string name="mystic_arcanum">Mystic Arcanum</string>
+    <string name="mystic_arcanum_spell">Spell de %1$s</string>
+    <string name="mystic_arcanum_available">%1$s: disponible</string>
+    <string name="mystic_arcanum_used">%1$s: usado</string>
 </resources>
