@@ -43,6 +43,7 @@ fun CharacterDto.toDomain(): Character = Character(
         enumValueOrNull<CharacterClass>(dto.characterClass)?.let { ClassLevel(it, dto.level, dto.subclass?.toDomain()) }
     },
     maxHitPoints = maxHitPoints,
+    baseMaxHitPoints = baseMaxHitPoints,
     hitDice = hitDice.map { HitDice(it.die, it.count, it.used) },
     savingThrows = savingThrows.mapNotNull { (key, dto) ->
         val ability = enumValueOrNull<Ability>(key)
@@ -70,6 +71,8 @@ fun CharacterDto.toDomain(): Character = Character(
     speed = speed,
     baseSpeed = baseSpeed,
     resources = resources.map { it.toDomain() },
+    exhaustion = exhaustion,
+    inspiration = inspiration,
 )
 
 // Classes the app doesn't know yet are left out, as in the character.

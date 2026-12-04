@@ -15,7 +15,10 @@ data class CharacterDto(
     val skills: Map<String, SkillDto> = emptyMap(),
     val passivePerception: Int? = null,
     val classes: List<ClassLevelDto> = emptyList(),
+    /** The current top: half of [baseMaxHitPoints] with exhaustion 4+. */
     val maxHitPoints: Int? = null,
+    /** The max the player loaded. */
+    val baseMaxHitPoints: Int? = null,
     val hitDice: List<HitDiceDto> = emptyList(),
     /** Keyed by ability name in upper case. */
     val savingThrows: Map<String, SavingThrowDto> = emptyMap(),
@@ -31,6 +34,8 @@ data class CharacterDto(
     val speed: Int? = null,
     val baseSpeed: Int? = null,
     val resources: List<ResourceDto> = emptyList(),
+    val exhaustion: Int = 0,
+    val inspiration: Boolean = false,
 )
 
 /** [id] e.g. "KI"; [recharge] "SHORT_REST" or "LONG_REST"; [display] "PIPS" or "POOL". */

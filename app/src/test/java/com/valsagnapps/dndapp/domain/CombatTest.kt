@@ -83,4 +83,10 @@ class CombatTest {
     fun `there is no preview without the current hit points`() {
         assertNull(sampleCharacter().previewHitPoints(HitPointsAction.DAMAGE, 3))
     }
+
+    @Test
+    fun `exhaustion 6 is death by exhaustion`() {
+        assertEquals(true, sampleCharacter().copy(exhaustion = 6).diedOfExhaustion)
+        assertEquals(false, sampleCharacter().copy(exhaustion = 5).diedOfExhaustion)
+    }
 }

@@ -83,6 +83,32 @@ class CharacterMappersTest {
     }
 
     @Test
+    fun `maps the exhaustion, the inspiration and the base max hit points`() {
+        val body = """
+            {"id":"1","name":"Tordek","level":1,"proficiencyBonus":2,"abilities":{},
+             "maxHitPoints":22,"baseMaxHitPoints":44,"exhaustion":4,"inspiration":true}
+        """.trimIndent()
+
+        val character = json.decodeFromString<CharacterDto>(body).toDomain()
+
+        assertEquals(22, character.maxHitPoints)
+        assertEquals(44, character.baseMaxHitPoints)
+        assertEquals(4, character.exhaustion)
+        assertEquals(true, character.inspiration)
+    }
+
+    @Test
+    fun `reads a character without exhaustion nor inspiration from an older server`() {
+        val body = """{"id":"1","name":"Tordek","level":1,"proficiencyBonus":2,"abilities":{}}"""
+
+        val character = json.decodeFromString<CharacterDto>(body).toDomain()
+
+        assertEquals(0, character.exhaustion)
+        assertEquals(false, character.inspiration)
+        assertEquals(null, character.baseMaxHitPoints)
+    }
+
+    @Test
     fun `ignores abilities the app does not know`() {
         val dto = CharacterDto(
             id = "1",

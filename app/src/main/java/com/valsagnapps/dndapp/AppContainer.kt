@@ -3,10 +3,13 @@ package com.valsagnapps.dndapp
 import android.util.Log
 import com.valsagnapps.dndapp.data.CharacterRepository
 import com.valsagnapps.dndapp.data.CombatRepository
+import com.valsagnapps.dndapp.data.ConditionRepository
 import com.valsagnapps.dndapp.data.RemoteCharacterRepository
 import com.valsagnapps.dndapp.data.RemoteCombatRepository
+import com.valsagnapps.dndapp.data.RemoteConditionRepository
 import com.valsagnapps.dndapp.data.remote.CharacterApi
 import com.valsagnapps.dndapp.data.remote.CombatApi
+import com.valsagnapps.dndapp.data.remote.ConditionApi
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -48,6 +51,13 @@ class AppContainer(baseUrl: String = BuildConfig.BASE_URL) {
     val combatRepository: CombatRepository =
         RemoteCombatRepository(
             api = retrofit.create(CombatApi::class.java),
+            json = json,
+            logFailure = { e -> Log.w(REPOSITORY_LOG_TAG, "Request failed", e) },
+        )
+
+    val conditionRepository: ConditionRepository =
+        RemoteConditionRepository(
+            api = retrofit.create(ConditionApi::class.java),
             json = json,
             logFailure = { e -> Log.w(REPOSITORY_LOG_TAG, "Request failed", e) },
         )
