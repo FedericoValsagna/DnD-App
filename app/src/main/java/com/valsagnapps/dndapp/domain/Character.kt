@@ -48,6 +48,8 @@ data class Character(
     /** 0 to 6 ([CharacterRules.EXHAUSTION_RANGE]); the server applies its effects to the speed and the max HP. */
     val exhaustion: Int = 0,
     val inspiration: Boolean = false,
+    /** Null if no class casts spells (yet), or if the server didn't send it: no Slots in the bar. */
+    val spellcasting: Spellcasting? = null,
 ) {
     /** Exhaustion 6 kills: the server says DEAD, and the way back is lowering the exhaustion, not reviving. */
     val diedOfExhaustion: Boolean
