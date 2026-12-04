@@ -12,8 +12,10 @@ data class Character(
     val passivePerception: Int? = null,
     /** In order: the first one is the starting class. Empty if the server didn't send them. */
     val classes: List<ClassLevel> = emptyList(),
-    /** Null if the server didn't send it. */
+    /** The current top: half of [baseMaxHitPoints] with exhaustion 4+. Null if the server didn't send it. */
     val maxHitPoints: Int? = null,
+    /** The max the player loaded, which is what's edited. Null if the server didn't send it. */
+    val baseMaxHitPoints: Int? = null,
     /** Grouped by die, from largest to smallest. */
     val hitDice: List<HitDice> = emptyList(),
     val savingThrows: Map<Ability, SavingThrow> = emptyMap(),
@@ -43,7 +45,14 @@ data class Character(
     val baseSpeed: Int? = null,
     /** Resources with uses, in the order of the classes. Empty if the server didn't send them. */
     val resources: List<Resource> = emptyList(),
+    /** 0 to 6 ([CharacterRules.EXHAUSTION_RANGE]); the server applies its effects to the speed and the max HP. */
+    val exhaustion: Int = 0,
+    val inspiration: Boolean = false,
 ) {
+    /** Exhaustion 6 kills: the server says DEAD, and the way back is lowering the exhaustion, not reviving. */
+    val diedOfExhaustion: Boolean
+        get() = exhaustion >= CharacterRules.EXHAUSTION_RANGE.last
+
     /** Proficiency in each skill; skills the server didn't send count as [Proficiency.NONE]. */
     val skillProficiencies: Map<Skill, Proficiency>
         get() = Skill.entries.associateWith { skills[it]?.proficiency ?: Proficiency.NONE }

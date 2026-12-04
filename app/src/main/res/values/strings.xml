@@ -202,6 +202,14 @@
     <string name="stable_message">Inconsciente con 0 HP, sin tirar death saves. Se despierta al curarse; si recibe daño, vuelve a tirar.</string>
     <string name="dead_message">La hoja queda guardada. Para volver hace falta magia: Revivify, Raise Dead y similares.</string>
     <string name="revive">Revivir</string>
+    <string name="died_of_exhaustion_message">Murió de exhaustion. Para volver, bajá el nivel de exhaustion.</string>
+    <string name="exhaustion">Exhaustion</string>
+    <string name="exhaustion_level">Exhaustion %1$d</string>
+    <string name="exhaustion_less">Exhaustion: uno menos</string>
+    <string name="exhaustion_more">Exhaustion: uno más</string>
+    <string name="inspiration">Inspiration</string>
+    <string name="use_inspiration">Usar la inspiration</string>
+    <string name="done">Listo</string>
     <string name="revive_hit_points">Vuelve con</string>
     <string name="revive_hit_points_hint">HP, de 1 a %1$d.</string>
     <string name="damage">Daño</string>

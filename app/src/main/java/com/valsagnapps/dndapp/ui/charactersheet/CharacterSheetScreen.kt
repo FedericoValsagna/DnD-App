@@ -77,6 +77,9 @@ fun CharacterSheetScreen(viewModel: CharacterSheetViewModel, onNavigateToList: (
                 onResourceUsedChange = combat::onResourceUsedChange,
                 onStartShortRest = combat::onStartShortRest,
                 onLongRest = combat::onLongRest,
+                onOpenExhaustion = viewModel.conditions::onOpenExhaustion,
+                onExhaustionChange = viewModel.conditions::onExhaustionChange,
+                onInspirationChange = viewModel.conditions::onInspirationChange,
             )
         },
     )
@@ -127,6 +130,8 @@ private fun CombatDialogs(state: CharacterSheetUiState.Content, actions: CombatA
         is CombatDialog.Revive -> ReviveDialog(combat, state.isSavingCombat, state.combatError, actions)
         is CombatDialog.Action -> ActionSheet(combat, state.isSavingCombat, state.combatError, actions)
         is CombatDialog.ShortRest -> ShortRestSheet(combat, state.isSavingCombat, state.combatError, actions)
+        CombatDialog.Exhaustion ->
+            ExhaustionDialog(state.character.exhaustion, state.isSavingCombat, state.combatError, actions)
         null -> Unit
     }
 }

@@ -5,8 +5,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,6 +35,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.valsagnapps.dndapp.R
@@ -66,8 +71,9 @@ internal fun CharacterHeader(
                     onEdit = { editActions.onStartEdit(SheetEditTarget.NAME) }.takeIf { state.isEditing },
                     modifier = Modifier.weight(1f),
                 )
+                ConditionIndicators(state.character, combatActions)
                 HitPoints(state.character, onClick = combatActions.onOpenHitPoints)
-                HeaderMenu(state.isEditing, canRest = state.character.canRest, editActions, combatActions)
+                HeaderMenu(state, editActions, combatActions)
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
@@ -163,17 +169,82 @@ private fun HitPoints(character: Character, onClick: () -> Unit, modifier: Modif
 }
 
 /**
- * Short and long rest (not while dead or dying: [canRest]), edit mode and, while editing, deleting the
- * character. The long rest applies right away, without confirmation.
+ * Inspiration and exhaustion, only while active. Tapping the star uses the inspiration; tapping the moon opens the
+ * exhaustion popup. Each one has a 48dp touch target.
+ */
+@Composable
+private fun ConditionIndicators(character: Character, actions: CombatActions, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        if (character.inspiration) {
+            IconButton(onClick = { actions.onInspirationChange(false) }) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_star),
+                    contentDescription = stringResource(R.string.use_inspiration),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        if (character.exhaustion > 0) {
+            val description = stringResource(R.string.exhaustion_level, character.exhaustion)
+            Row(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .clickable(onClickLabel = description, onClick = actions.onOpenExhaustion)
+                    .semantics(mergeDescendants = true) { contentDescription = description }
+                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_bedtime),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = character.exhaustion.toString(),
+                    style = SheetType.chipValue,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+    }
+}
+
+/** Inspiration, with a switch, and exhaustion, which opens the popup (also while dead: it's the way back). */
+@Composable
+private fun ColumnScope.ConditionMenuItems(inspiration: Boolean, actions: CombatActions, onClose: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.inspiration)) },
+        trailingIcon = { Switch(checked = inspiration, onCheckedChange = null) },
+        onClick = {
+            onClose()
+            actions.onInspirationChange(!inspiration)
+        },
+    )
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.exhaustion)) },
+        onClick = {
+            onClose()
+            actions.onOpenExhaustion()
+        },
+    )
+}
+
+/**
+ * Short and long rest (not while dead or dying: [canRest]), inspiration (with a switch), exhaustion (the popup,
+ * also while dead: it's the way back from exhaustion 6), edit mode and, while editing, deleting the character. The
+ * long rest applies right away, without confirmation.
  */
 @Composable
 private fun HeaderMenu(
-    isEditing: Boolean,
-    canRest: Boolean,
+    state: CharacterSheetUiState.Content,
     editActions: SheetEditActions,
     combatActions: CombatActions,
     modifier: Modifier = Modifier,
 ) {
+    val isEditing = state.isEditing
+    val canRest = state.character.canRest
     var expanded by remember { mutableStateOf(false) }
     Box(modifier) {
         IconButton(onClick = { expanded = true }) {
@@ -200,6 +271,7 @@ private fun HeaderMenu(
                     },
                 )
             }
+            ConditionMenuItems(state.character.inspiration, combatActions, onClose = { expanded = false })
             DropdownMenuItem(
                 text = { Text(stringResource(if (isEditing) R.string.finish_editing else R.string.edit_sheet)) },
                 onClick = {

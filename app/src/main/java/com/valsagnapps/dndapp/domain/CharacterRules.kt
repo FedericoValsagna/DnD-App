@@ -12,6 +12,7 @@ object CharacterRules {
     val TEMPORARY_HIT_POINTS_RANGE = 0..999
     val ARMOR_CLASS_RANGE = 1..50
     val SPEED_RANGE = 0..200
+    val EXHAUSTION_RANGE = 0..6
 
     fun isValidName(name: String): Boolean = name.isNotBlank() && name.length <= NAME_MAX_LENGTH
 

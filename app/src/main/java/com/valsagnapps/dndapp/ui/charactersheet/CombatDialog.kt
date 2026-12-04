@@ -55,6 +55,11 @@ sealed interface CombatDialog {
         private fun limit(resource: Resource) = if (recovering) resource.used else resource.remaining
     }
 
+    /** The exhaustion popup: it shows the character's level, and each change is saved right away. */
+    data object Exhaustion : CombatDialog {
+        override val isValid: Boolean get() = false
+    }
+
     /**
      * The short rest sheet: how many [HitDice] of each die to spend ([spent], die to how many) and the [roll], the
      * total of the dice without the CON. Without dice it only recovers the short rest resources. At 0 HP
@@ -135,6 +140,7 @@ fun CombatDialog.changedBy(input: CombatInput): CombatDialog = when (this) {
     }
     is CombatDialog.Action -> changedBy(input)
     is CombatDialog.ShortRest -> changedBy(input)
+    CombatDialog.Exhaustion -> this
 }
 
 /** Dice from 0 to the ones left, and none at 0 HP. The roll has at most the digits of every die left. */

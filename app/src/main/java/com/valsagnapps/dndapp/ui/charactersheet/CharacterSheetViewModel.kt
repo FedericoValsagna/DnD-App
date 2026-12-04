@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.valsagnapps.dndapp.data.CharacterRepository
 import com.valsagnapps.dndapp.data.CombatRepository
+import com.valsagnapps.dndapp.data.ConditionRepository
 import com.valsagnapps.dndapp.data.RepositoryError
 import com.valsagnapps.dndapp.data.RepositoryResult
 import com.valsagnapps.dndapp.domain.Ability
@@ -36,7 +37,7 @@ sealed interface CharacterSheetUiState {
         val editError: RepositoryError? = null,
         /** Classes with their subclasses, for the class dialog. Empty until loaded (or if it failed). */
         val classCatalog: List<ClassInfo> = emptyList(),
-        /** Combat dialog (HP sheet or reviving), or null if none is open. */
+        /** Combat dialog (HP sheet, reviving, an action, the short rest or exhaustion), or null if none is open. */
         val combat: CombatDialog? = null,
         /** A combat action is being sent: a dialog's, or a death save. */
         val isSavingCombat: Boolean = false,
@@ -57,6 +58,7 @@ class CharacterSheetViewModel(
     private val characterId: String,
     private val repository: CharacterRepository,
     private val combatRepository: CombatRepository,
+    conditionRepository: ConditionRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<CharacterSheetUiState>(CharacterSheetUiState.Loading)
@@ -64,6 +66,9 @@ class CharacterSheetViewModel(
 
     /** HP, death saves and reviving: they're used at the table, so they work outside edit mode. */
     val combat = SheetCombat(characterId, combatRepository, viewModelScope, _uiState)
+
+    /** Exhaustion and inspiration, also outside edit mode. */
+    val conditions = SheetConditions(characterId, conditionRepository, viewModelScope, _uiState)
 
     init {
         retry()
@@ -206,7 +211,9 @@ private fun CharacterSheetUiState.Content.newEdit(target: SheetEditTarget): Shee
             catalog = classCatalog,
         )
     }.takeIf { canEditClass }
-    SheetEditTarget.MAX_HIT_POINTS -> SheetEdit.MaxHitPoints(character.maxHitPoints?.toString().orEmpty())
+    // The one the player loaded, not the one halved by exhaustion.
+    SheetEditTarget.MAX_HIT_POINTS ->
+        SheetEdit.MaxHitPoints((character.baseMaxHitPoints ?: character.maxHitPoints)?.toString().orEmpty())
     SheetEditTarget.ABILITY_SCORES ->
         SheetEdit.AbilityScores(Ability.entries.associateWith { character.abilities[it]?.score?.toString().orEmpty() })
     SheetEditTarget.ARMOR_CLASS -> character.armorClass?.let { armorClass ->

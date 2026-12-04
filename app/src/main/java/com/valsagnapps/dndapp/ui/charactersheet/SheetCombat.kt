@@ -36,7 +36,8 @@ class SheetCombat internal constructor(
     fun onStartRevive() {
         val content = state.idle() ?: return
         val max = content.character.maxHitPoints
-        if (content.character.lifeStatus != LifeStatus.DEAD || max == null) return
+        // Dead of exhaustion, the way back is lowering it.
+        if (content.character.lifeStatus != LifeStatus.DEAD || content.character.diedOfExhaustion || max == null) return
         state.value = content.copy(combat = CombatDialog.Revive(max), combatError = null)
     }
 
@@ -145,6 +146,8 @@ private suspend fun CombatRepository.send(id: String, dialog: CombatDialog): Rep
         is CombatDialog.Action ->
             updateResourceUsed(id, checkNotNull(dialog.resource).id, checkNotNull(dialog.newUsed))
         is CombatDialog.ShortRest -> shortRest(id, dialog.spent, checkNotNull(dialog.rollValue))
+        // Never valid: each change is saved by SheetConditions.
+        CombatDialog.Exhaustion -> error("the exhaustion popup isn't confirmed")
     }
 
 /** Saving a combat action failed: the dialog (if any) stays open with the error, to retry. */

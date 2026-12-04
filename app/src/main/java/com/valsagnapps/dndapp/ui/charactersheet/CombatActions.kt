@@ -20,4 +20,8 @@ class CombatActions(
     /** From the header menu: the short rest opens its sheet; the long rest applies right away. */
     val onStartShortRest: () -> Unit = {},
     val onLongRest: () -> Unit = {},
+    /** Exhaustion and inspiration ([SheetConditions]). */
+    val onOpenExhaustion: () -> Unit = {},
+    val onExhaustionChange: (Int) -> Unit = {},
+    val onInspirationChange: (Boolean) -> Unit = {},
 )
