@@ -35,12 +35,25 @@ import com.valsagnapps.dndapp.domain.UsesDisplay
 import com.valsagnapps.dndapp.domain.WeaponProficiency
 import com.valsagnapps.dndapp.ui.common.ErrorContent
 import com.valsagnapps.dndapp.ui.common.LoadingContent
+import com.valsagnapps.dndapp.ui.spells.SpellsActions
+import com.valsagnapps.dndapp.ui.spells.SpellsScreen
+import com.valsagnapps.dndapp.ui.spells.SpellsUiState
+import com.valsagnapps.dndapp.ui.spells.SpellsViewModel
 import com.valsagnapps.dndapp.ui.theme.DnDAppTheme
 
-/** [onNavigateToList] runs once the character has been deleted, to leave the sheet. */
+/**
+ * [onNavigateToList] runs once the character has been deleted, to leave the sheet. [spellsViewModel] has the
+ * spell catalog of Spells.
+ */
 @Composable
-fun CharacterSheetScreen(viewModel: CharacterSheetViewModel, onNavigateToList: () -> Unit) {
+fun CharacterSheetScreen(
+    viewModel: CharacterSheetViewModel,
+    spellsViewModel: SpellsViewModel,
+    onNavigateToList: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val spellsState by spellsViewModel.uiState.collectAsStateWithLifecycle()
     val currentOnNavigateToList by rememberUpdatedState(onNavigateToList)
     LaunchedEffect(uiState) {
         if (uiState == CharacterSheetUiState.Deleted) currentOnNavigateToList()
@@ -89,8 +102,13 @@ fun CharacterSheetScreen(viewModel: CharacterSheetViewModel, onNavigateToList: (
                 onMysticArcanumUsedChange = spellcasting::onMysticArcanumUsedChange,
             )
         },
+        spells = SpellsContent(spellsState, SpellsActions.of(spellsViewModel)),
+        onOpenSettings = onOpenSettings,
     )
 }
+
+/** What the Spells screen needs, apart from the character: the catalog's state and its callbacks. */
+class SpellsContent(val state: SpellsUiState = SpellsUiState(), val actions: SpellsActions = SpellsActions())
 
 /** Opens on Combate ([initialDestination]). */
 @Composable
@@ -102,16 +120,18 @@ fun CharacterSheetContent(
     editActions: SheetEditActions = SheetEditActions(),
     combatActions: CombatActions = CombatActions(),
     slotActions: SlotActions = SlotActions(),
+    spells: SpellsContent = SpellsContent(),
+    onOpenSettings: () -> Unit = {},
     initialDestination: SheetDestination = SheetDestination.COMBAT,
 ) {
     var selected by rememberSaveable { mutableStateOf(initialDestination) }
     val content = uiState as? CharacterSheetUiState.Content
     val destinations = content?.let { SheetDestination.visibleFor(it.character) }.orEmpty()
-    // If the character stops casting spells while on Slots, the sheet goes back to Combate.
+    // If the character stops casting spells while on Spells or Slots, the sheet goes back to Combate.
     val destination = selected.takeIf { it in destinations } ?: SheetDestination.COMBAT
     Scaffold(
         modifier = modifier,
-        topBar = { content?.let { CharacterHeader(it, editActions, combatActions = combatActions) } },
+        topBar = { content?.let { CharacterHeader(it, editActions, combatActions, onOpenSettings) } },
         bottomBar = {
             if (content != null) SheetBottomNav(destinations, destination, onSelect = { selected = it })
         },
@@ -126,6 +146,12 @@ fun CharacterSheetContent(
                 CombatDialogs(uiState, combatActions)
                 when (destination) {
                     SheetDestination.COMBAT -> CombatScreen(uiState, editActions, combatActions, contentModifier)
+                    SheetDestination.SPELLS -> SpellsScreen(
+                        state = spells.state,
+                        slots = uiState.character.spellcasting?.slots.orEmpty(),
+                        actions = spells.actions,
+                        modifier = contentModifier,
+                    )
                     SheetDestination.SLOTS -> SlotsScreen(uiState, slotActions, combatActions, contentModifier)
                     SheetDestination.SKILLS ->
                         SkillsScreen(uiState, onSkillProficiencyChange, editActions, contentModifier)

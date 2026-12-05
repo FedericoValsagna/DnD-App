@@ -18,20 +18,21 @@ import com.valsagnapps.dndapp.R
 import com.valsagnapps.dndapp.domain.Character
 
 /**
- * The sheet's screens, in the bottom bar: combat on the left, out of combat on the right. Spells comes with its
- * feature (five at most). Slots shows only for characters that cast spells ([visibleFor]).
+ * The sheet's screens, in the bottom bar: combat on the left, out of combat on the right (five at most). Spells
+ * and Slots show only for characters that cast spells ([visibleFor]).
  */
 enum class SheetDestination(@param:StringRes val labelRes: Int, @param:DrawableRes val iconRes: Int) {
     COMBAT(R.string.combat, R.drawable.ic_combat),
+    SPELLS(R.string.spells, R.drawable.ic_spells),
     SLOTS(R.string.slots, R.drawable.ic_slots),
     SKILLS(R.string.skills, R.drawable.ic_search),
     CHARACTER(R.string.character, R.drawable.ic_person),
     ;
 
     companion object {
-        /** The destinations of [character]'s bar: without spellcasting, no Slots. */
+        /** The destinations of [character]'s bar: without spellcasting, no Spells or Slots. */
         fun visibleFor(character: Character): List<SheetDestination> =
-            entries.filter { it != SLOTS || character.spellcasting != null }
+            entries.filter { (it != SPELLS && it != SLOTS) || character.spellcasting != null }
     }
 }
 
