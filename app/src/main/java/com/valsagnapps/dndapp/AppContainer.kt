@@ -7,11 +7,14 @@ import com.valsagnapps.dndapp.data.ConditionRepository
 import com.valsagnapps.dndapp.data.RemoteCharacterRepository
 import com.valsagnapps.dndapp.data.RemoteCombatRepository
 import com.valsagnapps.dndapp.data.RemoteConditionRepository
+import com.valsagnapps.dndapp.data.RemoteSpellRepository
 import com.valsagnapps.dndapp.data.RemoteSpellcastingRepository
+import com.valsagnapps.dndapp.data.SpellRepository
 import com.valsagnapps.dndapp.data.SpellcastingRepository
 import com.valsagnapps.dndapp.data.remote.CharacterApi
 import com.valsagnapps.dndapp.data.remote.CombatApi
 import com.valsagnapps.dndapp.data.remote.ConditionApi
+import com.valsagnapps.dndapp.data.remote.SpellApi
 import com.valsagnapps.dndapp.data.remote.SpellcastingApi
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -68,6 +71,13 @@ class AppContainer(baseUrl: String = BuildConfig.BASE_URL) {
     val spellcastingRepository: SpellcastingRepository =
         RemoteSpellcastingRepository(
             api = retrofit.create(SpellcastingApi::class.java),
+            json = json,
+            logFailure = { e -> Log.w(REPOSITORY_LOG_TAG, "Request failed", e) },
+        )
+
+    val spellRepository: SpellRepository =
+        RemoteSpellRepository(
+            api = retrofit.create(SpellApi::class.java),
             json = json,
             logFailure = { e -> Log.w(REPOSITORY_LOG_TAG, "Request failed", e) },
         )
