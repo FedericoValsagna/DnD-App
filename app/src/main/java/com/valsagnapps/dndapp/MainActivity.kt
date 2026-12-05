@@ -19,6 +19,7 @@ class MainActivity : ComponentActivity() {
                     container.combatRepository,
                     container.conditionRepository,
                     container.spellcastingRepository,
+                    container.spellRepository,
                 )
             }
         }
