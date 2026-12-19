@@ -256,4 +256,69 @@
     <string name="mystic_arcanum_spell">Spell de %1$s</string>
     <string name="mystic_arcanum_available">%1$s: disponible</string>
     <string name="mystic_arcanum_used">%1$s: usado</string>
+
+    <!-- Spells: the catalog. D&D terms in English. -->
+    <string name="spells">Spells</string>
+    <string name="spell_filter_class">Clase</string>
+    <string name="spell_filter_all_classes">Todas</string>
+    <string name="spell_filter_level">Nivel</string>
+    <string name="spell_filter_all_levels">Todos</string>
+    <string name="spell_level_range">%1$s–%2$s</string>
+    <string name="spell_search">Buscar spell</string>
+    <string name="spell_search_close">Cerrar la búsqueda</string>
+    <string name="spell_list_empty">Ningún spell coincide con los filtros.</string>
+    <string name="spell_level_cantrips">Cantrips</string>
+    <string name="spell_level_slots">Quedan %1$d de %2$d slots</string>
+    <string name="spell_tag_action">A</string>
+    <string name="spell_tag_bonus_action">BA</string>
+    <string name="spell_tag_reaction">R</string>
+    <string name="spell_tag_minutes">%1$dm</string>
+    <string name="spell_tag_hours">%1$dh</string>
+    <string name="spell_tag_concentration">C</string>
+    <string name="spell_tag_ritual">Rit</string>
+    <string name="spell_level_line">%1$s level · %2$s · %3$s</string>
+    <string name="spell_cantrip_line">%1$s cantrip · %2$s</string>
+    <string name="casting_time">Casting Time</string>
+    <string name="spell_range">Range</string>
+    <string name="spell_duration">Duration</string>
+    <string name="spell_components">Components</string>
+    <string name="component_verbal">V</string>
+    <string name="component_somatic">S</string>
+    <string name="component_material">M</string>
+    <string name="spell_material">M: %1$s</string>
+    <string name="spell_own_summary">Resumen propio: este spell no está en el SRD.</string>
+    <plurals name="casting_time_actions">
+        <item quantity="one">%1$d action</item>
+        <item quantity="other">%1$d actions</item>
+    </plurals>
+    <plurals name="casting_time_bonus_actions">
+        <item quantity="one">%1$d bonus action</item>
+        <item quantity="other">%1$d bonus actions</item>
+    </plurals>
+    <plurals name="casting_time_reactions">
+        <item quantity="one">%1$d reaction</item>
+        <item quantity="other">%1$d reactions</item>
+    </plurals>
+    <plurals name="casting_time_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="casting_time_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <string name="school_abjuration">Abjuration</string>
+    <string name="school_conjuration">Conjuration</string>
+    <string name="school_divination">Divination</string>
+    <string name="school_enchantment">Enchantment</string>
+    <string name="school_evocation">Evocation</string>
+    <string name="school_illusion">Illusion</string>
+    <string name="school_necromancy">Necromancy</string>
+    <string name="school_transmutation">Transmutation</string>
+
+    <!-- Ajustes -->
+    <string name="settings">Ajustes</string>
+    <string name="credits">Créditos</string>
+    <string name="srd_attribution">This work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.</string>
+    <string name="srd_data_source">Los spells del SRD salen de 5e-bits/5e-database (github.com/5e-bits/5e-database). Los que no son SRD llevan un resumen propio.</string>
 </resources>

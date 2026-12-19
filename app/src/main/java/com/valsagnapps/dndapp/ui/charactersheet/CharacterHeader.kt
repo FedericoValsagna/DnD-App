@@ -52,8 +52,9 @@ import com.valsagnapps.dndapp.ui.theme.SheetType
 internal fun CharacterHeader(
     state: CharacterSheetUiState.Content,
     editActions: SheetEditActions,
+    combatActions: CombatActions,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
-    combatActions: CombatActions = CombatActions(),
 ) {
     Surface(modifier, color = MaterialTheme.colorScheme.surface) {
         // Edge to edge: the header goes below the status bar, as the top app bar did.
@@ -73,7 +74,7 @@ internal fun CharacterHeader(
                 )
                 ConditionIndicators(state.character, combatActions)
                 HitPoints(state.character, onClick = combatActions.onOpenHitPoints)
-                HeaderMenu(state, editActions, combatActions)
+                HeaderMenu(state, editActions, combatActions, onOpenSettings)
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
@@ -241,6 +242,7 @@ private fun HeaderMenu(
     state: CharacterSheetUiState.Content,
     editActions: SheetEditActions,
     combatActions: CombatActions,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val isEditing = state.isEditing
@@ -290,6 +292,13 @@ private fun HeaderMenu(
                     },
                 )
             }
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.settings)) },
+                onClick = {
+                    expanded = false
+                    onOpenSettings()
+                },
+            )
         }
     }
 }
